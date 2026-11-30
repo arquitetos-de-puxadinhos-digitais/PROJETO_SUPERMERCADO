@@ -1,0 +1,81 @@
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Criando tabela (produtos_promocoes)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+CREATE TABLE produtos_promocoes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    promocao_id INT NOT NULL,
+    produto_id INT NOT NULL,
+    desconto DECIMAL(10,2) NOT NULL,
+   
+FOREIGN KEY (promocao_id)
+    REFERENCES promoções(id),
+FOREIGN KEY (produto_id)
+    REFERENCES produtos(id) ) ;
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Criando tabela (fornecedor)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+CREATE TABLE fornecedor (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cnpj VARCHAR(20) UNIQUE NOT NULL) ;
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Criando tabela (contato_fornecedor)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+CREATE TABLE contato_fornecedor (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    telefone VARCHAR(20) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    fornecedor_id INT NOT NULL,
+FOREIGN KEY (fornecedor_id)
+    REFERENCES fornecedor(id) ) ;
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Criando tabela (compras)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+CREATE TABLE compras (
+id INT AUTO_INCREMENT PRIMARY KEY,
+fornecedor_id INT NOT NULL,
+funcionario_id INT NOT NULL,
+data_compra DATETIME DEFAULT CURRENT_TIMESTAMP,
+valor_compra DECIMAL(10,2) NOT NULL,
+
+FOREIGN KEY (fornecedor_id)
+    REFERENCES fornecedor(id),
+FOREIGN KEY (funcionario_id)
+    REFERENCES funcionarios(id) ) ;
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Inserindo fornecedores à (fornecedor)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+INSERT INTO fornecedor (nome, cnpj) VALUES
+('Alfa Distribuidora Ltda', '12345678000195'),
+('Beta Comercio de Produtos Ltda', '23456789000195'),
+('Central de Suprimentos Ltda', '34567890000130'),
+('Nova Era Materiais Ltda', '45678901000175'),
+('Sul Brasil Fornecimentos Ltda', '56789012000100'),
+('Ponto Certo Comercial Ltda', '67890123000116'),
+('Vale Verde Distribuidora Ltda', '78901234000105'),
+('Prime Solucoes Empresariais Ltda', '89012345000179'),
+('Uniao Atacadista Ltda', '90123456000131'),
+('Estrela do Sul Comercio Ltda', '11223344000186'),
+('Horizonte Logistica Ltda', '22334455000186'),
+('Mundo Office Suprimentos Ltda', '33445566000186'),
+('Bom Preco Distribuidora Ltda', '44556677000186'),
+('Ideal Materiais e Servicos Ltda', '55667788000186'),
+('Global Tech Comercio Ltda', '66778899000186'),
+('Rota Sul Fornecedores Ltda', '77889900000166'),
+('Campo Forte Produtos Ltda', '88990011000107'),
+('Lider Comercial Ltda', '99001122000160'),
+('Maxi Estoque Distribuidora Ltda', '10293847000165'),
+('Parana Center Comercio Ltda', '56473829000166');
