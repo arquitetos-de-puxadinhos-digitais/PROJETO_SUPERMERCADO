@@ -79,3 +79,31 @@ INSERT INTO fornecedor (nome, cnpj) VALUES
 ('Lider Comercial Ltda', '99001122000160'),
 ('Maxi Estoque Distribuidora Ltda', '10293847000165'),
 ('Parana Center Comercio Ltda', '56473829000166');
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Inserindo contatos à (contato_fornecedor)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+INSERT INTO contato_fornecedor (telefone, email, fornecedor_id) VALUES
+('41987651001', 'contato@alfadistribuidora.com.br', 1),
+('41987651002', 'contato@betacomercio.com.br', 2),
+('41987651003', 'contato@centraldesuprimentos.com.br', 3),
+('41987651004', 'contato@novaeramateriais.com.br', 4),
+('41987651005', 'contato@sulbrasil.com.br', 5),
+('41987651006', 'contato@pontocerto.com.br', 6),
+('41987651007', 'contato@valeverde.com.br', 7),
+('41987651008', 'contato@primesolucoes.com.br', 8),
+('41987651009', 'contato@uniaoatacadista.com.br', 9),
+('41987651010', 'contato@estreladosul.com.br', 10),
+('41987651011', 'contato@horizontelogistica.com.br', 11),
+('41987651012', 'contato@mundoffice.com.br', 12),
+('41987651013', 'contato@bompreco.com.br', 13),
+('41987651014', 'contato@idealservicos.com.br', 14),
+('41987651015', 'contato@globaltech.com.br', 15),
+('41987651016', 'contato@rotasul.com.br', 16),
+('41987651017', 'contato@campoforte.com.br', 17),
+('41987651018', 'contato@lidercomercial.com.br', 18),
+('41987651019', 'contato@maxiestoque.com.br', 19),
+('41987651020', 'contato@paranacenter.com.br', 20);
