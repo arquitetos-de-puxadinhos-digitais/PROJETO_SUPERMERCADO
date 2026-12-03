@@ -6,7 +6,7 @@ criação da tabela "cargos"
 CREATE TABLE cargos (
     id INT AUTO_INCREMENT PRIMARY KEY,
 	nome VARCHAR(100) NOT NULL    
-)
+) ;
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 criação da tabela "turnos"
@@ -14,8 +14,42 @@ criação da tabela "turnos"
 
 
 CREATE TABLE turnos (
-	id INT AUTO_INCREMENT,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     descricao VARCHAR(30) NOT NULL,
     hora_inicio VARCHAR(5) NOT NULL,
     hora_fim VARCHAR(5) NOT NULL
-)
+) ;
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+criação da tabela "escalas"
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+CREATE TABLE escalas (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    id_funcionario INT,
+    id_turno INT,
+    data_semanal DATE NOT NULL,
+    observacao TEXT,
+    
+    FOREIGN KEY (id_funcionario)
+    	REFERENCES funcionarios(id_funcionario),
+    
+    FOREIGN KEY (id_turno)
+    	REFERENCES turnos(id)
+) ;
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+criação da tabela "estoque"
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+CREATE TABLE estoque (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    id_produto INT,
+    quantidade_atual INT NOT NULL,
+    estoque_minimo INT NOT NULL,
+    
+    FOREIGN KEY (id_produto)
+    	REFERENCES produtos(id_produto)
+) ;
