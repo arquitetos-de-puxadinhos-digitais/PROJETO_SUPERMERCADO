@@ -1,17 +1,12 @@
 --------------------------------------------------------------------------------------------
-TABELA FUNCIONÁRIOS
+TABELA PROMOÇÕES
 --------------------------------------------------------------------------------------------
-CREATE TABLE funcionarios(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR (100) NOT NULL,
-    cargo INT NOT NULL,
-    turno_id INT NOT NULL,
- 
-    	FOREIGN KEY(cargo)
-    		REFERENCES cargos(id),
-    
-    	FOREIGN KEY(turno_id)
-    		REFERENCES turnos(id)    
+CREATE TABLE promocoes(
+	id_promocao INT AUTO_INCREMENT PRIMARY KEY, 
+    nome VARCHAR(100) NOT NULL,
+    data_inicio DATE NOT NULL,
+    data_fim DATE NOT NULL,
+    desconto DECIMAL (10,2) NOT NULL
 );
 --------------------------------------------------------------------------------------------
 TABELA CLIENTES
@@ -19,73 +14,14 @@ TABELA CLIENTES
 CREATE TABLE clientes(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) UNIQUE NOT NULL,
     telefone VARCHAR(20) NOT NULL,
-    email VARCHAR(100) UNIQUE NOT NULL,
-    cpf VARCHAR(14) UNIQUE NOT NULL
+    email VARCHAR(100) UNIQUE NOT NULL    
 );
 --------------------------------------------------------------------------------------------
-TABELA TURNO
+TABELA FORMAS_PAGAMENTO
 --------------------------------------------------------------------------------------------
-CREATE TABLE turnos(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    horario VARCHAR(50)
+CREATE TABLE forma_pagamento(
+	id_forma_pagamento INT AUTO_INCREMENT PRIMARY KEY,
+    descricao TEXT
 );
---------------------------------------------------------------------------------------------
-TABELA VENDAS
---------------------------------------------------------------------------------------------
-CREATE TABLE vendas(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    data_venda DATETIME,
-    valor_total DECIMAL(10,2) NOT NULL,
-    funcionario_id INT NOT NULL,
-    
-    	FOREIGN KEY (funcionario_id)
-    		REFERENCES funcionarios(id)
-    
-);
----------------------------------------------------------------------------------------------
-INSERINDO DADOS NA TABELA CARGOS
----------------------------------------------------------------------------------------------
-INSERT INTO `cargos` (`id`, `cargo`) VALUES
-(1, 'Gerente'),
-(2, 'Subgerente'),
-(3, 'Operador de Caixa'),
-(4, 'Fiscal de Caixa'),
-(5, 'Repositor'),
-(6, 'Estoquista'),
-(7, 'Açougueiro'),
-(8, 'Padeiro'),
-(9, 'Confeiteiro'),
-(10, 'Balconista'),
-(11, 'Atendente'),
-(12, 'Empacotador'),
-(13, 'Conferente'),
-(14, 'Auxiliar de Limpeza'),
-(15, 'Segurança'),
-(16, 'Entregador'),
-(17, 'Comprador'),
-(18, 'Auxiliar Administrativo'),
-(19, 'Recursos Humanos'),
-(20, 'Supervisor de Vendas'),
-(21, 'Gerente Geral'),
-(22, 'Supervisor de loja'),
-(23, 'Encarregado de Setor'),
-(24, 'Operador de caixa'),
-(25, 'Empacotador'),
-(26, 'Atendente'),
-(27, 'Repositor de mercadorias'),
-(28, 'Estoquista'),
-(29, 'Conferente'),
-(30, 'Açougueiro'),
-(31, 'Padeiro'),
-(32, 'Confeiteiro'),
-(33, 'Atendente de padaria'),
-(34, 'Auxiliar de limpeza'),
-(35, 'Zelador'),
-(36, 'Fiscal de loja'),
-(37, 'Assistente administrativo'),
-(38, 'Auxiliar de Compras'),
-(39, 'Auxiliar financeiro'),
-(40, 'Segurança'),
-(41, 'Manutenção');
