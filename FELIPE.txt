@@ -1,0 +1,199 @@
+===============================================
+CRIANDO TABELA 'vendas'
+===============================================
+
+CREATE TABLE vendas (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    id_funcionario INT,
+    data_venda DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(100),
+    
+    FOREIGN KEY (id_funcionario)
+    REFERENCES funcionarios(id_funcionario)
+);
+
+===============================================
+CRIANDO TABELA 'pagamentos'
+===============================================
+
+CREATE TABLE pagamentos (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    id_venda INT,
+    id_forma_pagamento INT,
+    valor DECIMAL(10,2),
+    data_pagamento DATETIME DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (id_venda)
+    REFERENCES vendas(id),
+    
+    FOREIGN KEY (id_forma_pagamento)
+    REFERENCES forma_pagamento(id_forma_pagamento)
+);
+
+===============================================
+INSERINDO 'fornecedores'
+===============================================
+
+INSERT INTO fornecedores (razao_social, cnpj, telefone, email) VALUES
+('Distribuidora São Paulo LTDA', '12345678000190', '(41) 98765-4321', 'fornecedor01@gmail.com'),
+('Comercial Brasil LTDA', '23456789000101', '(41) 97654-3210', 'fornecedor02@gmail.com'),
+('Atacadão Central LTDA', '34567890000112', '(41) 99876-5432', 'fornecedor03@gmail.com'),
+('Fornecedor Paraná LTDA', '45678901000123', '(41) 98765-1234', 'fornecedor04@gmail.com'),
+('Distribuidora Econômica LTDA', '56789012000134', '(41) 97654-9876', 'fornecedor05@gmail.com'),
+('Comercial União LTDA', '67890123000145', '(41) 99887-6655', 'fornecedor06@gmail.com'),
+('Produtos Nacionais LTDA', '78901234000156', '(41) 98765-7788', 'fornecedor07@gmail.com'),
+('Atacado Popular LTDA', '89012345000167', '(41) 97654-3322', 'fornecedor08@gmail.com'),
+('Distribuidora Mundial LTDA', '90123456000178', '(41) 96543-2211', 'fornecedor09@gmail.com'),
+('Comercial Fernandes LTDA', '01234567000189', '(41) 99876-1122', 'fornecedor10@gmail.com'),
+('Alimentos Brasil LTDA', '11234567000190', '(41) 98712-3456', 'fornecedor11@gmail.com'),
+('Distribuidora Paraná LTDA', '22345678000101', '(41) 99654-3210', 'fornecedor12@gmail.com'),
+('Comercial Oliveira LTDA', '33456789000112', '(41) 98876-5432', 'fornecedor13@gmail.com'),
+('Atacado Sul LTDA', '44567890000123', '(41) 97765-4321', 'fornecedor14@gmail.com'),
+('Produtos e Cia LTDA', '55678901000134', '(41) 95544-3322', 'fornecedor15@gmail.com'),
+('Distribuidora Ideal LTDA', '66789012000145', '(41) 98877-6655', 'fornecedor16@gmail.com'),
+('Comercial Estrela LTDA', '77890123000156', '(41) 96655-4433', 'fornecedor17@gmail.com'),
+('Atacadista Nacional LTDA', '88901234000167', '(41) 97766-5544', 'fornecedor18@gmail.com'),
+('Distribuidora Confiança LTDA', '99012345000178', '(41) 99911-2233', 'fornecedor19@gmail.com'),
+('Comercial São José LTDA', '10123456000189', '(41) 98822-3344', 'fornecedor20@gmail.com');
+
+===============================================
+INSERINDO 'turnos'
+===============================================
+
+INSERT INTO turnos (descricao, hora_inicio, hora_fim) VALUES
+('Turno da Manhã', '06:00', '12:00'),
+('Turno da Tarde', '12:00', '18:00'),
+('Turno da Noite', '18:00', '23:59'),
+('Turno Administrativo', '08:00', '18:00');
+
+===============================================
+INSERINDO 'clientes'
+===============================================
+
+INSERT INTO clientes (nome, cpf, telefone, email) VALUES
+('João', '12345678901', '(41) 98765-1001', 'joao01@gmail.com'),
+('Maria', '23456789012', '(41) 98765-1002', 'maria02@gmail.com'),
+('Pedro', '34567890123', '(41) 98765-1003', 'pedro03@gmail.com'),
+('Ana', '45678901234', '(41) 98765-1004', 'ana04@gmail.com'),
+('Lucas', '56789012345', '(41) 98765-1005', 'lucas05@gmail.com'),
+('Julia', '67890123456', '(41) 98765-1006', 'julia06@gmail.com'),
+('Carlos', '78901234567', '(41) 98765-1007', 'carlos07@gmail.com'),
+('Beatriz', '89012345678', '(41) 98765-1008', 'beatriz08@gmail.com'),
+('Rafael', '90123456789', '(41) 98765-1009', 'rafael09@gmail.com'),
+('Camila', '01234567890', '(41) 98765-1010', 'camila10@gmail.com'),
+('Felipe', '11234567890', '(41) 98765-1011', 'felipe11@gmail.com'),
+('Larissa', '22345678901', '(41) 98765-1012', 'larissa12@gmail.com'),
+('Bruno', '33456789012', '(41) 98765-1013', 'bruno13@gmail.com'),
+('Amanda', '44567890123', '(41) 98765-1014', 'amanda14@gmail.com'),
+('Gabriel', '55678901234', '(41) 98765-1015', 'gabriel15@gmail.com'),
+('Isabela', '66789012345', '(41) 98765-1016', 'isabela16@gmail.com'),
+('Mateus', '77890123456', '(41) 98765-1017', 'mateus17@gmail.com'),
+('Leticia', '88901234567', '(41) 98765-1018', 'leticia18@gmail.com'),
+('Gustavo', '99012345678', '(41) 98765-1019', 'gustavo19@gmail.com'),
+('Fernanda', '10123456789', '(41) 98765-1020', 'fernanda20@gmail.com'),
+('Thiago', '12123456789', '(41) 98765-1021', 'thiago21@gmail.com'),
+('Mariana', '13123456789', '(41) 98765-1022', 'mariana22@gmail.com'),
+('Vinicius', '14123456789', '(41) 98765-1023', 'vinicius23@gmail.com'),
+('Bianca', '15123456789', '(41) 98765-1024', 'bianca24@gmail.com'),
+('Leonardo', '16123456789', '(41) 98765-1025', 'leonardo25@gmail.com'),
+('Gabriela', '17123456789', '(41) 98765-1026', 'gabriela26@gmail.com'),
+('Rodrigo', '18123456789', '(41) 98765-1027', 'rodrigo27@gmail.com'),
+('Patricia', '19123456789', '(41) 98765-1028', 'patricia28@gmail.com'),
+('Daniel', '20123456789', '(41) 98765-1029', 'daniel29@gmail.com'),
+('Vanessa', '21123456789', '(41) 98765-1030', 'vanessa30@gmail.com'),
+('Eduardo', '22123456789', '(41) 98765-1031', 'eduardo31@gmail.com'),
+('Carolina', '23123456789', '(41) 98765-1032', 'carolina32@gmail.com'),
+('Andre', '24123456789', '(41) 98765-1033', 'andre33@gmail.com'),
+('Nicole', '25123456789', '(41) 98765-1034', 'nicole34@gmail.com'),
+('Marcelo', '26123456789', '(41) 98765-1035', 'marcelo35@gmail.com'),
+('Sofia', '27123456789', '(41) 98765-1036', 'sofia36@gmail.com'),
+('Alexandre', '28123456789', '(41) 98765-1037', 'alexandre37@gmail.com'),
+('Claudia', '29123456789', '(41) 98765-1038', 'claudia38@gmail.com'),
+('Diego', '30123456789', '(41) 98765-1039', 'diego39@gmail.com'),
+('Renata', '31123456789', '(41) 98765-1040', 'renata40@gmail.com'),
+('Igor', '32123456789', '(41) 98765-1041', 'igor41@gmail.com'),
+('Priscila', '33123456789', '(41) 98765-1042', 'priscila42@gmail.com'),
+('Samuel', '34123456789', '(41) 98765-1043', 'samuel43@gmail.com'),
+('Tatiane', '35123456789', '(41) 98765-1044', 'tatiane44@gmail.com'),
+('Murilo', '36123456789', '(41) 98765-1045', 'murilo45@gmail.com'),
+('Evelyn', '37123456789', '(41) 98765-1046', 'evelyn46@gmail.com'),
+('Arthur', '38123456789', '(41) 98765-1047', 'arthur47@gmail.com'),
+('Luana', '39123456789', '(41) 98765-1048', 'luana48@gmail.com'),
+('Henrique', '40123456789', '(41) 98765-1049', 'henrique49@gmail.com'),
+('Vitoria', '41123456789', '(41) 98765-1050', 'vitoria50@gmail.com'),
+('Roberto', '42123456789', '(41) 98765-1051', 'roberto51@gmail.com'),
+('Alice', '43123456789', '(41) 98765-1052', 'alice52@gmail.com'),
+('Fernando', '44123456789', '(41) 98765-1053', 'fernando53@gmail.com'),
+('Helena', '45123456789', '(41) 98765-1054', 'helena54@gmail.com'),
+('Ricardo', '46123456789', '(41) 98765-1055', 'ricardo55@gmail.com'),
+('Laura', '47123456789', '(41) 98765-1056', 'laura56@gmail.com'),
+('Marcela', '48123456789', '(41) 98765-1057', 'marcela57@gmail.com'),
+('Antonio', '49123456789', '(41) 98765-1058', 'antonio58@gmail.com'),
+('Clara', '50123456789', '(41) 98765-1059', 'clara59@gmail.com'),
+('Robson', '51123456789', '(41) 98765-1060', 'robson60@gmail.com'),
+('Elisa', '52123456789', '(41) 98765-1061', 'elisa61@gmail.com'),
+('Caio', '53123456789', '(41) 98765-1062', 'caio62@gmail.com'),
+('Mirela', '54123456789', '(41) 98765-1063', 'mirela63@gmail.com'),
+('Davi', '55123456789', '(41) 98765-1064', 'davi64@gmail.com'),
+('Yasmin', '56123456789', '(41) 98765-1065', 'yasmin65@gmail.com'),
+('Otavio', '57123456789', '(41) 98765-1066', 'otavio66@gmail.com'),
+('Cecilia', '58123456789', '(41) 98765-1067', 'cecilia67@gmail.com'),
+('Enzo', '59123456789', '(41) 98765-1068', 'enzo68@gmail.com'),
+('Melissa', '60123456789', '(41) 98765-1069', 'melissa69@gmail.com'),
+('Heitor', '61123456789', '(41) 98765-1070', 'heitor70@gmail.com'),
+('Livia', '62123456789', '(41) 98765-1071', 'livia71@gmail.com'),
+('Muriel', '63123456789', '(41) 98765-1072', 'muriel72@gmail.com'),
+('Nicolas', '64123456789', '(41) 98765-1073', 'nicolas73@gmail.com'),
+('Estela', '65123456789', '(41) 98765-1074', 'estela74@gmail.com'),
+('Raul', '66123456789', '(41) 98765-1075', 'raul75@gmail.com'),
+('Debora', '67123456789', '(41) 98765-1076', 'debora76@gmail.com'),
+('Cesar', '68123456789', '(41) 98765-1077', 'cesar77@gmail.com'),
+('Marta', '69123456789', '(41) 98765-1078', 'marta78@gmail.com'),
+('Alex', '70123456789', '(41) 98765-1079', 'alex79@gmail.com'),
+('Rita', '71123456789', '(41) 98765-1080', 'rita80@gmail.com'),
+('Paulo', '72123456789', '(41) 98765-1081', 'paulo81@gmail.com'),
+('Luna', '73123456789', '(41) 98765-1082', 'luna82@gmail.com'),
+('Sergio', '74123456789', '(41) 98765-1083', 'sergio83@gmail.com'),
+('Nina', '75123456789', '(41) 98765-1084', 'nina84@gmail.com'),
+('Mario', '76123456789', '(41) 98765-1085', 'mario85@gmail.com'),
+('Iris', '77123456789', '(41) 98765-1086', 'iris86@gmail.com'),
+('Renan', '78123456789', '(41) 98765-1087', 'renan87@gmail.com'),
+('Tania', '79123456789', '(41) 98765-1088', 'tania88@gmail.com'),
+('Alexia', '80123456789', '(41) 98765-1089', 'alexia89@gmail.com'),
+('Ruan', '81123456789', '(41) 98765-1090', 'ruan90@gmail.com'),
+('Cintia', '82123456789', '(41) 98765-1091', 'cintia91@gmail.com'),
+('Luan', '83123456789', '(41) 98765-1092', 'luan92@gmail.com'),
+('Michele', '84123456789', '(41) 98765-1093', 'michele93@gmail.com'),
+('Breno', '85123456789', '(41) 98765-1094', 'breno94@gmail.com'),
+('Noemi', '86123456789', '(41) 98765-1095', 'noemi95@gmail.com'),
+('Ruan', '87123456789', '(41) 98765-1096', 'ruan96@gmail.com'),
+('Talita', '88123456789', '(41) 98765-1097', 'talita97@gmail.com'),
+('Wesley', '89123456789', '(41) 98765-1098', 'wesley98@gmail.com'),
+('Aline', '90123456780', '(41) 98765-1099', 'aline99@gmail.com'),
+('Jonas', '91123456780', '(41) 98765-1100', 'jonas100@gmail.com');
+
+===============================================
+INSERINDO 'promocoes'
+===============================================
+
+INSERT INTO promocoes (nome, data_inicio, data_fim, desconto) VALUES
+('Black Friday', '2026-12-08', '2026-12-15', 50),
+('Natal Especial', '2026-12-10', '2026-12-25', 30),
+('Ano Novo', '2026-12-26', '2027-01-05', 25),
+('Volta às Aulas', '2027-01-10', '2027-01-31', 20),
+('Liquidação de Verão', '2027-01-15', '2027-02-15', 40),
+('Carnaval de Ofertas', '2027-02-01', '2027-02-20', 35),
+('Dia do Consumidor', '2027-03-10', '2027-03-20', 15),
+('Outono de Descontos', '2027-03-21', '2027-04-10', 20),
+('Páscoa Especial', '2027-03-25', '2027-04-05', 30),
+('Dia das Mães', '2027-04-25', '2027-05-10', 25),
+('Semana do Cliente', '2027-05-15', '2027-05-22', 15),
+('Dia dos Namorados', '2027-06-01', '2027-06-12', 30),
+('Festa Junina', '2027-06-15', '2027-06-30', 20),
+('Liquidação de Inverno', '2027-07-01', '2027-07-20', 45),
+('Dia dos Pais', '2027-08-01', '2027-08-15', 25),
+('Semana da Primavera', '2027-09-15', '2027-09-25', 20),
+('Dia das Crianças', '2027-10-01', '2027-10-12', 30),
+('Halloween', '2027-10-25', '2027-10-31', 40),
+('Esquenta Black Friday', '2027-11-01', '2027-11-20', 35),
+('Mega Promoção', '2027-11-21', '2027-11-30', 60);
