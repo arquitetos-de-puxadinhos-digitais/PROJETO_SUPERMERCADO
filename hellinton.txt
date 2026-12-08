@@ -73,5 +73,18 @@ CREATE TABLE movimentacao_estoque(
     	REFERENCES funcionarios(id_funcionario)
 );
 ----------------------------------------------------------------------------------------------
-
+TABELA ITENS_COMPRA
 ----------------------------------------------------------------------------------------------
+CREATE TABLE itens_compra(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    quantidade INT NOT NULL,
+    preco_unitario DECIMAL (10,2),
+    id_compras INT,
+    id_produtos INT,
+    
+    	FOREIGN KEY (id_compras)
+    		REFERENCES compras(id),
+    
+    	FOREIGN KEY (id_produtos)
+    		REFERENCES produtos(id_produto)
+);
