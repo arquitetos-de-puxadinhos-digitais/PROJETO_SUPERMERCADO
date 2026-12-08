@@ -136,3 +136,18 @@ CREATE TABLE devolucoes(
     	FOREIGN KEY(id_funcionario)
     		REFERENCES funcionarios(id_funcionario)
 );
+----------------------------------------------------------------------------------------------
+TABELA ITENS_DEVOLUCAO
+----------------------------------------------------------------------------------------------
+CREATE TABLE itens_devolucao(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    quantidade INT NOT NULL,
+    id_devolucao INT,
+    id_venda INT,
+    
+    	FOREIGN KEY (id_devolucao)
+    		REFERENCES devolucoes(id),
+    
+    	FOREIGN KEY(id_venda)
+    		REFERENCES vendas(id)
+);
