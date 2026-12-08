@@ -88,3 +88,35 @@ CREATE TABLE itens_compra(
     	FOREIGN KEY (id_produtos)
     		REFERENCES produtos(id_produto)
 );
+----------------------------------------------------------------------------------------------
+TABELA PRODUTOS_PROMOCAO
+----------------------------------------------------------------------------------------------
+CREATE TABLE produto_promocao(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    id_promocao INT,
+    id_produto INT,
+    
+    	FOREIGN KEY (id_promocao)
+    		REFERENCES promocoes(id_promocao),
+    
+    	FOREIGN KEY (id_produto)
+    		REFERENCES produtos(id_produto)
+);
+----------------------------------------------------------------------------------------------
+TABELA ITENS_VENDA
+----------------------------------------------------------------------------------------------
+CREATE TABLE itens_venda(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    quantidade INT,
+    preco_unitario DECIMAL(10,2) NOT NULL,
+    
+    id_venda INT,
+    id_produto INT,
+    
+    	FOREIGN KEY (id_venda)
+    		REFERENCES vendas(id),
+    
+    	FOREIGN KEY (id_produto)
+    		REFERENCES produtos(id_produto)
+);
+
