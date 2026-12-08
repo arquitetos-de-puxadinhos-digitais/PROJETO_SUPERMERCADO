@@ -197,3 +197,45 @@ INSERT INTO promocoes (nome, data_inicio, data_fim, desconto) VALUES
 ('Halloween', '2027-10-25', '2027-10-31', 40),
 ('Esquenta Black Friday', '2027-11-01', '2027-11-20', 35),
 ('Mega Promoção', '2027-11-21', '2027-11-30', 60);
+
+===============================================
+INSERINDO 'marcas'
+===============================================
+
+INSERT INTO marcas (nome) VALUES
+('Nestlé'),
+('Coca-Cola'),
+('Pepsi'),
+('Unilever'),
+('Procter & Gamble'),
+('Sadia'),
+('Perdigão'),
+('Lacta'),
+('Bauducco'),
+('Heinz'),
+('Hellmanns'),
+('Colgate'),
+('Ypê'),
+('Dove'),
+('Nivea');
+('Omo'),
+('Ariel'),
+('Johnson & Johnson'),
+('Danone'),
+('Itambé'),
+('Piracanjuba'),
+('Garoto'),
+('Tramontina'),
+('3 Corações'),
+('Melitta'),
+('Fanta'),
+('Sprite'),
+('Piraquê'),
+('Adria'),
+('Qualy');
+
+===============================================
+INSERINDO 'contatos_fornecedor'
+===============================================
+
+
