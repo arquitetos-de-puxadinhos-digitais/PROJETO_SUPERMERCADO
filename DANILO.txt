@@ -53,3 +53,81 @@ CREATE TABLE estoque (
     FOREIGN KEY (id_produto)
     	REFERENCES produtos(id_produto)
 ) ;
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+criação da tabela "recebimentos"
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+CREATE TABLE recebimentos (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    compra_id INT,
+    funcionario_id INT,
+    data_recebimento DATETIME DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (compra_id)
+    	REFERENCES compras(id),
+    
+    FOREIGN KEY (funcionario_id)
+    	REFERENCES funcionarios(id_funcionario)
+);
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+criação da tabela "itens_recebimentos"
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+CREATE TABLE itens_recebimentos (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+    id_item_compra INT,
+    id_recebimento INT,
+    quantidade_recebida INT NOT NULL,
+    
+    FOREIGN KEY (id_item_compra)
+    	REFERENCES itens_compra(id),
+    
+    FOREIGN KEY (id_recebimento)
+    	REFERENCES recebimentos(id)
+);
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+inserindo cargos na tabela "cargos"
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+INSERT INTO cargos (nome) VALUES
+('Gerente Geral'),
+('Gerente de Loja'),
+('Subgerente'),
+('Fiscal de Caixa'),
+('Operador de Caixa'),
+('Empacotador'),
+('Repositor de Mercadorias'),
+('Estoquista'),
+('Conferente de Mercadorias'),
+('Auxiliar de Estoque'),
+('Açougueiro'),
+('Padeiro'),
+('Confeiteiro'),
+('Atendente de Padaria'),
+('Atendente de Frios'),
+('Operador de Hortifruti'),
+('Auxiliar de Limpeza'),
+('Fiscal de Loja'),
+('Assistente Administrativo'),
+('Comprador');
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+inserindo cargos na tabela "forma_pagamento"
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+INSERT INTO forma_pagamento (descricao) VALUES
+('Dinheiro'),
+('Cartão de Crédito'),
+('Cartão de Débito'),
+('PIX'),
+('Vale-Alimentação'),
+('Vale-Refeição');
