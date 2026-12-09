@@ -34,5 +34,17 @@ CREATE TABLE compras (
     FOREIGN KEY (id_fornecedor) REFERENCES fornecedores(id),
     FOREIGN KEY (id_funcionario) REFERENCES funcionarios(id_funcionario)
     );
+
+
+    INSERT INTO `vendas` (`id_funcionario`, `data_venda`, `status`) VALUES
+(10, '2026-12-03', 1),
+(11, '2026-12-08', 1),
+(12, '2026-12-14', 1),
+(13, '2026-12-19', 1),
+(14, '2026-12-23', 1),
+(15, '2026-12-28', 1);
+
+
+
             
 
