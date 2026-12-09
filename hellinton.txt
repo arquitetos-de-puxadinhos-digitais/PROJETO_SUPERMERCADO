@@ -460,3 +460,15 @@ VALUES
     (4, 4, 98.40, '2026-12-19'),
     (5, 5, 72.30, '2026-12-23'),
     (6, 6, 189.90, '2026-12-28');
+----------------------------------------------------------------------------------------------
+INSERINDO DADOS NA TEBELA DEVOLUCOES
+---------------------------------------------------------------------------------------------- 
+INSERT INTO devolucoes
+    (data_devolucao, motivo, id_venda, id_funcionario)
+VALUES
+    ('2026-12-04', 'Produto com embalagem danificada', 1, 6),
+    ('2026-12-09', 'Produto diferente do solicitado', 2, 2),
+    ('2026-12-15', 'Produto com validade próxima do vencimento', 3, 7),
+    ('2026-12-20', 'Produto com defeito', 4, 4),
+    ('2026-12-24', 'Cliente desistiu da compra', 5, 3),
+    ('2026-12-29', 'Produto entregue em condições inadequadas', 6, 5);
