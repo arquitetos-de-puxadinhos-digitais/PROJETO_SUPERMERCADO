@@ -662,5 +662,14 @@ INSERT INTO produto_promocao (id, id_promocao, id_produto) VALUES
 (60, 20, 91);
 
 ===============================================
-INSERINDO 'pagamentos'
+ALTERANDO TABELA COM 'alter table'
 ===============================================
+
+ALTER TABLE forma_pagamento 
+ADD COLUMN ativo TINYINT(1) NOT NULL DEFAULT 1 AFTER descricao;
+
+ALTER TABLE vendas
+ADD COLUMN motivo_cancelamento VARCHAR(150) DEFAULT NULL AFTER status;
+
+ALTER TABLE devolucoes
+ADD COLUMN status VARCHAR(30) NOT NULL DEFAULT 'Em análise' AFTER motivo;
