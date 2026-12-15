@@ -207,6 +207,11 @@ FROM movimentacao_estoque
 GROUP BY tipo;
 
 
+Por que foi utilizada:
+Essa consulta permite acompanhar as movimentações de estoque, 
+identificando quantos registros de entrada e saída foram realizados e quantas unidades foram movimentadas.
+
+
 15  SELECT
     p.nome AS produto,
     c.nome AS categoria,
@@ -215,6 +220,10 @@ FROM produtos p
 INNER JOIN categorias c ON c.id = p.id_categorias
 WHERE p.id_marcas IS NULL
 ORDER BY c.nome, p.nome;
+
+Por que foi utilizada:
+Essa consulta foi desenvolvida para localizar produtos que não possuem uma marca associada. 
+Isso é útil principalmente para produtos vendidos sem uma marca específica, como alguns itens de hortifrúti, pet e papelaria.
 
 
 
@@ -229,6 +238,10 @@ INNER JOIN funcionarios func ON func.id_funcionario = c.id_funcionario
 WHERE c.status = 0
 ORDER BY c.data_compra ASC;
 
+Por que foi utilizada:
+Essa consulta permite identificar compras que ainda estão pendentes, mostrando o fornecedor e o funcionário responsável pela compra. 
+Ajuda a acompanhar pedidos que precisam de atenção.
+
 
 17 SELECT
     f.nome AS conferente,
@@ -237,6 +250,10 @@ FROM recebimentos r
 INNER JOIN funcionarios f ON f.id_funcionario = r.funcionario_id
 GROUP BY f.id_funcionario, f.nome
 ORDER BY total_recebimentos DESC;
+
+Por que foi utilizada:
+Essa consulta permite acompanhar quantos recebimentos foram conferidos por cada funcionário. 
+Ajuda a monitorar a distribuição das atividades relacionadas à entrada de mercadorias.
 
 
 18  SELECT
@@ -249,6 +266,10 @@ INNER JOIN produtos p ON p.id_categorias = c.id
 GROUP BY c.id, c.nome
 ORDER BY preco_medio DESC;
 
+Por que foi utilizada:
+Essa consulta foi criada para analisar os preços dos produtos de cada categoria. 
+Permite comparar os valores e entender a variação de preços dentro do supermercado.
+
 
 19  SELECT
     id,
@@ -260,6 +281,10 @@ FROM clientes
 ORDER BY nome ASC
 LIMIT 20;
 
+Por que foi utilizada:
+Essa consulta permite visualizar os clientes cadastrados no banco de dados, 
+apresentando suas principais informações. Facilita a consulta e a localização dos clientes.
+
 
 20  SELECT
     nome AS promocao,
@@ -269,3 +294,7 @@ LIMIT 20;
 FROM promocoes
 WHERE desconto >= 30.00
 ORDER BY desconto DESC, data_inicio ASC;
+
+Por que foi utilizada:
+Essa consulta permite identificar as promoções que possuem descontos de 30% ou mais. 
+Ajuda a acompanhar as ofertas com maiores descontos oferecidos pelo supermercado.
