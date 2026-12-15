@@ -1,0 +1,271 @@
+!!!!!!!!!!!!!!!!!!!!!!CONSULTAS!!!!!!!!!!!!!!!!
+
+
+ 01 SELECT
+    p.nome AS produto,
+    SUM(iv.quantidade) AS total_unidades,
+    SUM(iv.quantidade * iv.preco_unitario) AS faturamento_total
+FROM itens_venda iv
+INNER JOIN produtos p ON p.id_produto = iv.id_produto
+INNER JOIN vendas v ON v.id = iv.id_venda
+WHERE v.data_venda BETWEEN '2026-12-01' AND '2026-12-31'
+GROUP BY p.id_produto, p.nome
+ORDER BY faturamento_total DESC
+LIMIT 10;
+
+
+Por que foi utilizada:
+Essa consulta foi criada para identificar quais foram os 10 produtos 
+que mais geraram faturamento durante dezembro de 2026. Essa informação ajuda o supermercado a conhecer seus produtos mais lucrativos.
+
+
+ 02 SELECT
+    p.nome AS produto,
+    e.quantidade_atual,
+    e.estoque_minimo,
+    (e.quantidade_atual - e.estoque_minimo) AS saldo_acima_minimo,
+    f.razao_social AS fornecedor
+FROM estoque e
+INNER JOIN produtos p ON p.id_produto = e.id_produto
+LEFT JOIN itens_compra ic ON ic.id_produtos = p.id_produto
+LEFT JOIN compras c ON c.id = ic.id_compras
+LEFT JOIN fornecedores f ON f.id = c.id_fornecedor
+WHERE e.quantidade_atual <= e.estoque_minimo
+ORDER BY e.quantidade_atual ASC;
+
+
+Por que foi utilizada:
+Essa consulta foi desenvolvida para identificar produtos que estão com quantidade em estoque igual ou inferior ao estoque mínimo.
+ Também permite verificar os fornecedores relacionados às compras desses produtos.
+
+
+ 03 SELECT
+    DATE_FORMAT(pg.data_pagamento, '%Y-%m') AS mes_ano,
+    fp.descricao AS forma_pagamento,
+    COUNT(pg.id) AS qtd_pagamentos,
+    SUM(pg.valor) AS faturamento_total
+FROM pagamentos pg
+INNER JOIN forma_pagamento fp ON fp.id_forma_pagamento = pg.id_forma_pagamento
+GROUP BY mes_ano, fp.descricao
+ORDER BY mes_ano, faturamento_total DESC;
+
+Por que foi utilizada:
+Essa consulta permite analisar quanto o supermercado recebeu mensalmente por cada forma de pagamento,
+ como dinheiro, cartão ou PIX. Ajuda a acompanhar as movimentações financeiras.
+
+
+
+04  SELECT
+    f.razao_social AS fornecedor,
+    COUNT(c.id) AS total_compras
+FROM fornecedores f
+INNER JOIN compras c ON c.id_fornecedor = f.id
+GROUP BY f.id, f.razao_social
+HAVING COUNT(c.id) >= 5
+ORDER BY total_compras DESC;
+
+
+Por que foi utilizada:
+Essa consulta foi criada para identificar os fornecedores que possuem maior quantidade de compras
+ registradas pelo supermercado. Isso ajuda a acompanhar os fornecedores mais utilizados.
+
+
+05 SELECT
+    v.id AS id_venda,
+    v.data_venda,
+    SUM(iv.quantidade * iv.preco_unitario) AS total_itens,
+    pg.valor AS valor_pago,
+    (pg.valor - SUM(iv.quantidade * iv.preco_unitario)) AS diferenca
+FROM vendas v
+INNER JOIN itens_venda iv ON iv.id_venda = v.id
+INNER JOIN pagamentos pg ON pg.id_venda = v.id
+GROUP BY v.id, v.data_venda, pg.valor
+HAVING SUM(iv.quantidade * iv.preco_unitario) <> pg.valor;
+
+Por que foi utilizada:
+Essa consulta serve para identificar possíveis diferenças entre o valor calculado pelos produtos vendidos
+ e o valor registrado no pagamento. É importante para conferir os valores das vendas e encontrar possíveis inconsistências.
+
+
+ 
+06 SELECT
+    c.nome AS categoria,
+    COUNT(p.id_produto) AS qtd_produtos
+FROM categorias c
+INNER JOIN produtos p ON p.id_categorias = c.id
+GROUP BY c.id, c.nome
+HAVING COUNT(p.id_produto) >= 5
+ORDER BY qtd_produtos DESC;
+
+
+Por que foi utilizada:
+Essa consulta permite verificar quantos produtos existem em cada categoria do supermercado. 
+Ajuda a organizar o cadastro e identificar quais categorias possuem maior variedade de produtos.
+
+07 SELECT
+    nome AS produto,
+    preco_venda
+FROM produtos
+WHERE preco_venda > (SELECT AVG(preco_venda) FROM produtos)
+ORDER BY preco_venda DESC;
+
+Por que foi utilizada:
+Essa consulta foi desenvolvida para identificar os produtos que possuem preço de venda acima da média geral dos produtos cadastrados.
+ Isso permite analisar os produtos com preços mais elevados.
+
+
+08 SELECT
+    id_produto,
+    nome AS produto,
+    preco_venda
+FROM produtos
+WHERE id_produto NOT IN (SELECT DISTINCT id_produto FROM itens_venda)
+ORDER BY nome ASC;
+
+Por que foi utilizada:
+Essa consulta permite identificar produtos que estão cadastrados no supermercado, mas ainda não possuem nenhuma venda registrada. 
+Essa informação ajuda a analisar produtos com pouca ou nenhuma saída.
+
+09 SELECT
+    id_funcionario,
+    nome,
+    data_admissao
+FROM funcionarios
+WHERE id_funcionario IN (SELECT DISTINCT id_funcionario FROM vendas)
+ORDER BY nome ASC;
+
+
+Por que foi utilizada:
+Essa consulta foi criada para identificar quais funcionários já realizaram pelo menos uma venda. 
+Ajuda a acompanhar a participação dos funcionários nas atividades comerciais.
+
+
+10 SELECT
+    c.nome AS cargo,
+    COUNT(f.id_funcionario) AS total_funcionarios
+FROM cargos c
+LEFT JOIN funcionarios f ON f.id_cargos = c.id
+GROUP BY c.id, c.nome
+ORDER BY total_funcionarios DESC;
+
+Por que foi utilizada:
+Essa consulta permite verificar quantos funcionários existem em cada cargo dentro do supermercado. 
+Ajuda na organização da equipe e na distribuição dos colaboradores.
+
+11 SELECT
+    e.data_semanal,
+    t.descricao AS turno,
+    t.hora_inicio,
+    t.hora_fim,
+    f.nome AS funcionario
+FROM escalas e
+INNER JOIN funcionarios f ON f.id_funcionario = e.id_funcionario
+INNER JOIN turnos t ON t.id = e.id_turno
+ORDER BY t.id, f.nome;
+
+Por que foi utilizada:
+Essa consulta foi desenvolvida para facilitar a visualização das escalas de trabalho dos funcionários, 
+mostrando seus respectivos turnos e horários de entrada e saída.
+
+
+12 SELECT
+    pr.nome AS promocao,
+    pr.desconto AS desconto_percentual,
+    p.nome AS produto,
+    p.preco_venda AS preco_normal,
+    ROUND(p.preco_venda - (p.preco_venda * pr.desconto / 100), 2) AS preco_promocional
+FROM produto_promocao pp
+INNER JOIN promocoes pr ON pr.id_promocao = pp.id_promocao
+INNER JOIN produtos p ON p.id_produto = pp.id_produto
+ORDER BY pr.data_inicio, p.nome;
+
+Por que foi utilizada:
+Essa consulta permite identificar quais produtos participam de promoções e calcular seus preços com desconto.
+Ajuda o supermercado a acompanhar as ofertas disponíveis.
+
+13  SELECT
+    d.id AS id_devolucao,
+    d.data_devolucao,
+    d.id_venda,
+    d.motivo,
+    f.nome AS funcionario_responsavel
+FROM devolucoes d
+INNER JOIN funcionarios f ON f.id_funcionario = d.id_funcionario
+ORDER BY d.data_devolucao DESC;
+
+Por que foi utilizada:
+Essa consulta foi criada para acompanhar as devoluções realizadas no supermercado, identificando o motivo e o funcionário responsável pelo registro. 
+Ajuda no controle e na fiscalização das devoluções.
+
+
+
+14  SELECT
+    tipo,
+    COUNT(id) AS total_registros,
+    SUM(quantidade) AS soma_unidades
+FROM movimentacao_estoque
+GROUP BY tipo;
+
+
+15  SELECT
+    p.nome AS produto,
+    c.nome AS categoria,
+    p.preco_venda
+FROM produtos p
+INNER JOIN categorias c ON c.id = p.id_categorias
+WHERE p.id_marcas IS NULL
+ORDER BY c.nome, p.nome;
+
+
+
+16  SELECT
+    c.id AS id_compra,
+    c.data_compra,
+    f.razao_social AS fornecedor,
+    func.nome AS comprador
+FROM compras c
+INNER JOIN fornecedores f ON f.id = c.id_fornecedor
+INNER JOIN funcionarios func ON func.id_funcionario = c.id_funcionario
+WHERE c.status = 0
+ORDER BY c.data_compra ASC;
+
+
+17 SELECT
+    f.nome AS conferente,
+    COUNT(r.id) AS total_recebimentos
+FROM recebimentos r
+INNER JOIN funcionarios f ON f.id_funcionario = r.funcionario_id
+GROUP BY f.id_funcionario, f.nome
+ORDER BY total_recebimentos DESC;
+
+
+18  SELECT
+    c.nome AS categoria,
+    ROUND(AVG(p.preco_venda), 2) AS preco_medio,
+    MIN(p.preco_venda) AS menor_preco,
+    MAX(p.preco_venda) AS maior_preco
+FROM categorias c
+INNER JOIN produtos p ON p.id_categorias = c.id
+GROUP BY c.id, c.nome
+ORDER BY preco_medio DESC;
+
+
+19  SELECT
+    id,
+    nome,
+    cpf,
+    telefone,
+    email
+FROM clientes
+ORDER BY nome ASC
+LIMIT 20;
+
+
+20  SELECT
+    nome AS promocao,
+    data_inicio,
+    data_fim,
+    desconto
+FROM promocoes
+WHERE desconto >= 30.00
+ORDER BY desconto DESC, data_inicio ASC;
