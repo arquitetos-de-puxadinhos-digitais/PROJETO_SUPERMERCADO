@@ -660,3 +660,4 @@ INSERT INTO produto_promocao (id, id_promocao, id_produto) VALUES
 (58, 20, 1),
 (59, 20, 67),
 (60, 20, 91);
+
